@@ -1,0 +1,940 @@
+.guide {
+  display: grid;
+  gap: clamp(4.5rem, 9vw, 8rem);
+  min-width: 0;
+  padding-bottom: 2rem;
+  color: var(--ink);
+}
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(550px, 66vw, 790px);
+  overflow: hidden;
+  color: #fff;
+  background: var(--forest);
+}
+
+.heroImageWrap,
+.heroShade {
+  position: absolute;
+  inset: 0;
+}
+
+.heroImage {
+  object-fit: cover;
+  object-position: center 50%;
+}
+
+.heroShade {
+  background:
+    linear-gradient(90deg, rgba(14, 23, 18, 0.62), rgba(14, 23, 18, 0.12) 76%),
+    linear-gradient(0deg, rgba(12, 21, 17, 0.72), transparent 68%);
+}
+
+.heroTopline {
+  position: absolute;
+  z-index: 1;
+  top: clamp(1.5rem, 4vw, 3rem);
+  right: clamp(1.5rem, 5vw, 4rem);
+  left: clamp(1.5rem, 5vw, 4rem);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.heroTopline > span:first-child,
+.heroLocation {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+  width: min(870px, 78%);
+  padding: clamp(2rem, 5vw, 4rem);
+}
+
+.heroLocation {
+  margin: 0 0 1rem;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.8rem;
+}
+
+.heroTitle {
+  margin: 0;
+  font-family: var(--font-editorial);
+  font-size: clamp(4.3rem, 9.2vw, 8.5rem);
+  font-weight: 400;
+  letter-spacing: -0.075em;
+  line-height: 0.82;
+}
+
+.heroTitle > span {
+  color: #c5cdbb;
+}
+
+.heroTitle em {
+  color: #d3dacd;
+  font-weight: 400;
+}
+
+.heroSummary {
+  max-width: 550px;
+  margin: 1.5rem 0 1.35rem;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: clamp(0.9rem, 1.1vw, 1.02rem);
+  line-height: 1.75;
+}
+
+.heroIndex {
+  position: absolute;
+  z-index: 1;
+  right: clamp(1.5rem, 5vw, 4rem);
+  bottom: clamp(1.6rem, 4vw, 3rem);
+  display: inline-flex;
+  gap: 0.6rem;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.primaryAction,
+.wishlistAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 48px;
+  padding: 0.75rem 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 2px;
+  color: #fff;
+  font-size: 0.76rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: color 180ms ease, background 180ms ease, border-color 180ms ease;
+}
+
+.primaryAction {
+  border-color: #f5f2e9;
+  color: var(--forest);
+  background: #f5f2e9;
+}
+
+.primaryAction:hover {
+  border-color: #fff;
+  background: #fff;
+}
+
+.wishlistAction {
+  color: #fff;
+  background: rgba(19, 30, 24, 0.18);
+}
+
+.wishlistAction:hover,
+.wishlistActive {
+  border-color: #fff;
+  color: var(--forest);
+  background: #fff;
+}
+
+.tripDialog {
+  position: fixed;
+  z-index: 1000;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  width: min(490px, calc(100vw - 2rem));
+  max-width: none;
+  max-height: min(90vh, 650px);
+  margin: 0;
+  padding: clamp(1.4rem, 4vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.tripDialog::backdrop {
+  background: rgba(16, 23, 19, 0.58);
+  backdrop-filter: blur(3px);
+}
+
+.tripDialog[open] {
+  display: block;
+}
+
+.tripDialog h2 {
+  max-width: 340px;
+  margin: 0.3rem 2rem 1.5rem 0;
+  font-family: var(--font-editorial);
+  font-size: clamp(2rem, 7vw, 2.8rem);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.dialogClose,
+.lightboxToolbar button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--paper);
+  cursor: pointer;
+}
+
+.dialogClose {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+}
+
+.sectionKicker {
+  margin: 0 0 0.8rem;
+  color: var(--accent);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.tripSelectLabel {
+  display: block;
+  margin-bottom: 0.45rem;
+  color: var(--muted);
+  font-size: 0.73rem;
+  font-weight: 650;
+}
+
+.tripSelect {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: inherit;
+}
+
+.tripPreview {
+  min-height: 1.5rem;
+  margin: 0.7rem 0 1.2rem;
+  color: var(--muted);
+  font-size: 0.77rem;
+  line-height: 1.6;
+}
+
+.confirmTrip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0.7rem 1.1rem;
+  border: 1px solid var(--forest);
+  color: #f5f2e9;
+  background: var(--forest);
+  font-size: 0.75rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: opacity 180ms ease, background 180ms ease;
+}
+
+.confirmTrip:hover:not(:disabled) {
+  background: var(--accent-deep);
+}
+
+.confirmTrip:disabled {
+  opacity: 0.56;
+  cursor: not-allowed;
+}
+
+.tripFeedback {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 1rem 0 0;
+  color: var(--accent);
+  font-size: 0.78rem;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.fact {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+  padding: 1.3rem clamp(0.8rem, 3vw, 2.2rem);
+  color: var(--accent);
+}
+
+.fact + .fact {
+  border-left: 1px solid var(--line);
+}
+
+.fact > div {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.fact > div > span {
+  color: var(--quiet);
+  font-size: 0.64rem;
+  letter-spacing: 0.05em;
+}
+
+.fact strong {
+  color: var(--ink);
+  font-size: clamp(0.75rem, 1vw, 0.9rem);
+  font-weight: 650;
+}
+
+.currencyMark {
+  display: grid;
+  flex: 0 0 17px;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-family: var(--font-editorial);
+  font-size: 0.73rem;
+}
+
+.introduction,
+.locationSection {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: clamp(2rem, 8vw, 8rem);
+}
+
+.sectionLead h2,
+.sectionHeading h2,
+.informationBlock h2,
+.locationIntro h2 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-editorial);
+  font-size: clamp(2.6rem, 5.2vw, 5rem);
+  font-weight: 400;
+  letter-spacing: -0.065em;
+  line-height: 0.96;
+}
+
+.sectionLead h2 em,
+.sectionHeading h2 em,
+.informationBlock h2 em,
+.locationIntro h2 em {
+  color: var(--accent);
+  font-weight: 400;
+}
+
+.introductionCopy {
+  max-width: 680px;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.35vw, 1.18rem);
+  line-height: 1.85;
+}
+
+.introductionCopy > p {
+  margin: 0;
+}
+
+.introductionCopy > p + p {
+  margin-top: 1.3rem;
+}
+
+.travelNote {
+  padding: 1rem 0 0 1.1rem;
+  border-left: 1px solid var(--accent);
+  color: var(--ink);
+  font-size: 0.92rem;
+}
+
+.gallerySection,
+.relatedSection {
+  display: grid;
+  gap: 1.7rem;
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.sectionHeading > span {
+  padding-bottom: 0.4rem;
+  color: var(--quiet);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.sectionHeading h2 {
+  max-width: 680px;
+}
+
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: clamp(190px, 24vw, 340px);
+  gap: clamp(0.55rem, 1.2vw, 1rem);
+}
+
+.galleryTile {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--sand);
+  cursor: zoom-in;
+}
+
+.galleryLead {
+  grid-row: span 2;
+}
+
+.galleryImage {
+  object-fit: cover;
+  transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.galleryTile:hover .galleryImage {
+  transform: scale(1.035);
+}
+
+.galleryOpen {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  color: white;
+  background: rgba(20, 30, 24, 0.28);
+  transition: color 180ms ease, background 180ms ease;
+}
+
+.galleryTile:hover .galleryOpen {
+  color: var(--forest);
+  background: white;
+}
+
+.discoveryGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 7vw, 7rem);
+}
+
+.informationBlock h2 {
+  min-height: 2em;
+  font-size: clamp(2.35rem, 4.3vw, 4rem);
+}
+
+.attractionList,
+.activityList {
+  padding: 0;
+  margin: 1rem 0 0;
+  list-style: none;
+}
+
+.attractionList li {
+  display: grid;
+  grid-template-columns: 2.2rem 1fr auto;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 62px;
+  border-top: 1px solid var(--line);
+}
+
+.attractionList li:last-child,
+.activityList li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.attractionList li > span,
+.activityList li > span {
+  color: var(--quiet);
+  font-size: 0.63rem;
+  letter-spacing: 0.05em;
+}
+
+.attractionList li > strong {
+  color: var(--ink);
+  font-size: 0.83rem;
+  font-weight: 600;
+}
+
+.attractionList li > svg {
+  color: var(--accent);
+}
+
+.activityList li {
+  display: grid;
+  grid-template-columns: 2.2rem 1fr;
+  align-items: baseline;
+  gap: 0.7rem;
+  min-height: 62px;
+  border-top: 1px solid var(--line);
+}
+
+.activityList li > p {
+  margin: 1.1rem 0;
+  color: var(--ink);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.locationSection {
+  align-items: center;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background: var(--surface);
+}
+
+.locationIntro > p:not(.sectionKicker) {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.mapLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1.4rem;
+  color: var(--accent);
+  font-size: 0.74rem;
+  font-weight: 650;
+}
+
+.mapLink:hover,
+.allPlaces:hover {
+  color: var(--accent-deep);
+}
+
+.mapFrame {
+  min-width: 0;
+  padding: 0.4rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.mapFrame > div {
+  height: clamp(280px, 36vw, 380px) !important;
+}
+
+.mapFrame :global(.leaflet-container) {
+  height: 100% !important;
+  border-radius: 1px;
+}
+
+.mapFallback {
+  display: grid;
+  min-height: 280px;
+  place-items: center;
+  padding: 2rem;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  text-align: center;
+}
+
+.allPlaces {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.45rem;
+  padding-bottom: 0.5rem;
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 650;
+}
+
+.relatedGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2.5rem);
+}
+
+.lightbox {
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  width: min(1200px, calc(100vw - 2rem));
+  height: min(90vh, 880px);
+  max-height: none;
+  padding: 1rem;
+  border: 0;
+  color: #fff;
+  background: #121713;
+  box-shadow: 0 22px 80px rgba(0, 0, 0, 0.45);
+}
+
+.lightbox[open] {
+  animation: lightboxAppear 180ms ease-out both;
+}
+
+@keyframes lightboxAppear {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.lightbox::backdrop {
+  background: rgba(10, 14, 11, 0.82);
+  backdrop-filter: blur(5px);
+}
+
+.lightboxToolbar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 0 0.8rem;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.75rem;
+}
+
+.lightboxToolbar i {
+  margin: 0 0.35rem;
+  color: #a7b49e;
+  font-style: normal;
+}
+
+.lightboxToolbar button {
+  flex: 0 0 40px;
+  border-color: rgba(255, 255, 255, 0.35);
+  color: white;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.lightboxImageWrap {
+  position: relative;
+  min-height: 0;
+  background: #090c0a;
+}
+
+.lightboxImage {
+  object-fit: contain;
+  animation: lightboxImageAppear 240ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes lightboxImageAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.99);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.lightboxNav {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(15, 23, 18, 0.55);
+  cursor: pointer;
+  transform: translateY(-20%);
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.lightboxNav:hover {
+  color: var(--forest);
+  background: white;
+}
+
+.lightboxPrevious {
+  left: 1.6rem;
+}
+
+.lightboxNext {
+  right: 1.6rem;
+}
+
+.hero :focus-visible,
+.tripDialog :focus-visible,
+.lightbox :focus-visible {
+  outline-color: #dbe5d2;
+}
+
+@media (max-width: 1000px) {
+  .hero {
+    min-height: 650px;
+  }
+
+  .heroContent {
+    width: min(760px, 88%);
+  }
+
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fact:nth-child(3) {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+
+  .fact:nth-child(4) {
+    border-top: 1px solid var(--line);
+  }
+
+  .relatedGrid {
+    gap: 1.2rem;
+  }
+}
+
+@media (max-width: 800px) {
+  .guide {
+    gap: 5rem;
+  }
+
+  .hero {
+    min-height: clamp(620px, 92vw, 760px);
+  }
+
+  .heroContent {
+    width: 100%;
+    padding: 2rem;
+  }
+
+  .heroTitle {
+    font-size: clamp(4.4rem, 13vw, 7rem);
+  }
+
+  .heroIndex {
+    display: none;
+  }
+
+  .introduction,
+  .locationSection {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .introductionCopy {
+    max-width: 700px;
+  }
+
+  .discoveryGrid {
+    gap: 2.5rem;
+  }
+
+  .relatedGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 2rem;
+  }
+
+  .relatedGrid > :last-child:nth-child(odd) {
+    display: none;
+  }
+
+}
+
+@media (max-width: 560px) {
+  .guide {
+    gap: 4rem;
+  }
+
+  .hero {
+    min-height: 680px;
+  }
+
+  .heroTopline {
+    top: 1.25rem;
+    right: 1.1rem;
+    left: 1.1rem;
+    font-size: 0.52rem;
+    letter-spacing: 0.1em;
+  }
+
+  .heroContent {
+    padding: 1.25rem;
+  }
+
+  .heroTitle {
+    font-size: clamp(4rem, 17vw, 5.5rem);
+    letter-spacing: -0.08em;
+  }
+
+  .heroSummary {
+    margin: 1.1rem 0;
+    font-size: 0.86rem;
+  }
+
+  .heroLocation {
+    font-size: 0.72rem;
+  }
+
+  .actions {
+    gap: 0.5rem;
+  }
+
+  .primaryAction,
+  .wishlistAction {
+    min-height: 46px;
+    padding: 0.65rem 0.75rem;
+    font-size: 0.69rem;
+  }
+
+  .facts {
+    grid-template-columns: 1fr;
+  }
+
+  .fact {
+    padding: 1rem 0.4rem;
+  }
+
+  .fact + .fact {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+
+  .fact:nth-child(3),
+  .fact:nth-child(4) {
+    border-top: 1px solid var(--line);
+  }
+
+  .fact strong {
+    font-size: 0.82rem;
+  }
+
+  .sectionLead h2,
+  .sectionHeading h2,
+  .informationBlock h2,
+  .locationIntro h2 {
+    font-size: clamp(2.65rem, 12vw, 3.6rem);
+  }
+
+  .sectionHeading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .sectionHeading > span {
+    padding: 0;
+  }
+
+  .galleryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: clamp(140px, 47vw, 220px);
+    gap: 0.55rem;
+  }
+
+  .galleryLead {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .discoveryGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+  }
+
+  .informationBlock h2 {
+    min-height: 0;
+    margin-bottom: 1.2rem;
+  }
+
+  .locationSection {
+    gap: 1.2rem;
+    padding: 1.25rem;
+  }
+
+  .relatedGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .relatedGrid > :last-child:nth-child(odd) {
+    display: block;
+  }
+
+  .lightbox {
+    width: calc(100vw - 1rem);
+    height: 82vh;
+    padding: 0.55rem;
+  }
+
+  .lightboxNav {
+    width: 40px;
+    height: 40px;
+  }
+
+  .lightboxPrevious {
+    left: 0.8rem;
+  }
+
+  .lightboxNext {
+    right: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primaryAction,
+  .wishlistAction,
+  .confirmTrip,
+  .galleryImage,
+  .galleryOpen,
+  .mapLink,
+  .allPlaces,
+  .lightboxNav {
+    transition: none;
+  }
+
+  .lightbox[open],
+  .lightboxImage {
+    animation: none;
+  }
+}

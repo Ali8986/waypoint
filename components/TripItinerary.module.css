@@ -1,0 +1,919 @@
+.page {
+  display: grid;
+  gap: clamp(1.4rem, 3vw, 2.8rem);
+}
+
+.loading {
+  min-height: 45vh;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--quiet);
+  font-size: 0.72rem;
+}
+
+.breadcrumbs a,
+.secondaryLink,
+.primaryLink {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  color: var(--accent);
+  font-weight: 650;
+  transition: color 180ms ease, background 180ms ease, border-color 180ms ease;
+}
+
+.breadcrumbs a:hover {
+  color: var(--accent);
+}
+
+.tripHero {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 0.78fr);
+  align-items: stretch;
+  gap: clamp(1.4rem, 4vw, 4rem);
+  padding: clamp(1.4rem, 3.5vw, 2.8rem);
+  border: 1px solid var(--line);
+  border-radius: 1.1rem;
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.heroCopy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(0rem, 1.5vw, 1rem) 0;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.75rem;
+  color: var(--accent);
+  font-size: 0.59rem;
+  font-weight: 750;
+  letter-spacing: 0.16em;
+}
+
+.heroCopy h1,
+.notFound h1 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-editorial);
+  font-size: clamp(2.4rem, 5.2vw, 4.8rem);
+  font-weight: 400;
+  letter-spacing: -0.06em;
+  line-height: 0.98;
+  overflow-wrap: anywhere;
+}
+
+.destination {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 1rem 0 0;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.tripDetails {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 1.2rem;
+  width: 100%;
+  margin-top: 1.35rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.tripDetails span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.tripDetails svg {
+  flex: 0 0 auto;
+  color: var(--accent);
+}
+
+.summary {
+  margin: 0.85rem 0 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.heroImage {
+  position: relative;
+  min-height: 245px;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: var(--sand);
+}
+
+.heroImage > img {
+  object-fit: cover;
+}
+
+.heroImage::after {
+  position: absolute;
+  inset: 45% 0 0;
+  content: '';
+  pointer-events: none;
+  background: linear-gradient(transparent, rgba(14, 22, 17, 0.56));
+}
+
+.imageCaption {
+  position: absolute;
+  z-index: 1;
+  right: 1rem;
+  bottom: 0.9rem;
+  color: white;
+  font-size: 0.54rem;
+  font-weight: 750;
+  letter-spacing: 0.15em;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.35);
+}
+
+.imageFallback {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  min-height: 245px;
+  place-items: center;
+  color: var(--accent);
+  background:
+    radial-gradient(ellipse at 70% 20%, color-mix(in srgb, var(--accent) 15%, transparent), transparent 48%),
+    var(--sand);
+}
+
+.workspace {
+  display: grid;
+  gap: 1.4rem;
+}
+
+.workspaceHeading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.workspaceHeading h2 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-editorial);
+  font-size: clamp(1.9rem, 3.8vw, 3rem);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+}
+
+.workspaceHeading h2 em {
+  color: var(--accent);
+  font-weight: 400;
+}
+
+.workspaceHeading :global(.mantine-Button-root),
+.formActions :global(.mantine-Button-root),
+.emptyDay :global(.mantine-Button-root) {
+  min-height: 42px;
+  border-radius: 2rem;
+  font-size: 0.72rem;
+}
+
+.dayLayout {
+  display: grid;
+  grid-template-columns: minmax(190px, 0.31fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1rem, 2.4vw, 2rem);
+}
+
+.dayNavigation {
+  position: sticky;
+  top: 6rem;
+  display: grid;
+  max-height: min(72vh, 660px);
+  gap: 0.4rem;
+  overflow: auto;
+  padding: 0.25rem;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--line-strong) transparent;
+  scrollbar-width: thin;
+}
+
+.dayButton {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: 1fr auto;
+  gap: 0.28rem 0.5rem;
+  padding: 0.85rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: 0.7rem;
+  color: var(--ink);
+  text-align: left;
+  background: transparent;
+  cursor: pointer;
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+.dayButton:hover {
+  border-color: var(--line);
+  background: var(--surface);
+}
+
+.dayButtonActive {
+  border-color: var(--line);
+  background: var(--surface);
+  box-shadow: 0 7px 22px rgba(37, 42, 35, 0.05);
+}
+
+.dayNumber {
+  grid-column: 1 / -1;
+  color: var(--accent);
+  font-size: 0.55rem;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+}
+
+.dayWeekday {
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.dayShortDate {
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.dayActivityCount {
+  grid-column: 1 / -1;
+  color: var(--quiet);
+  font-size: 0.62rem;
+}
+
+.dayContent {
+  min-width: 0;
+}
+
+.dayHeading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 1.25rem;
+  padding: 0.35rem 0 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.dayHeading h3 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-editorial);
+  font-size: clamp(1.45rem, 2.7vw, 2.1rem);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+
+.dayHeading h3 em {
+  color: var(--accent);
+  font-weight: 400;
+}
+
+.dayCount {
+  flex: 0 0 auto;
+  padding-bottom: 0.15rem;
+  color: var(--muted);
+  font-size: 0.67rem;
+}
+
+.activityFormPanel {
+  margin: 0 0 1.25rem;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+  animation: form-enter 220ms ease both;
+}
+
+.formHeading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.formHeading h4 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-editorial);
+  font-size: 1.6rem;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+
+.closeFormButton,
+.iconButton {
+  display: inline-grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+  transition: color 160ms ease, border-color 160ms ease, background 160ms ease, opacity 160ms ease;
+}
+
+.closeFormButton:hover,
+.iconButton:hover:not(:disabled) {
+  border-color: var(--forest);
+  color: var(--paper);
+  background: var(--forest);
+}
+
+.activityForm {
+  display: grid;
+  gap: 1rem;
+}
+
+.activityForm :global(.mantine-Input-label),
+.activityForm :global(.mantine-Textarea-label) {
+  margin-bottom: 0.38rem;
+  color: var(--ink);
+  font-size: 0.7rem;
+  font-weight: 650;
+}
+
+.activityForm :global(.mantine-Input-input),
+.activityForm :global(.mantine-Textarea-input) {
+  min-height: 43px;
+  border-color: var(--line-strong);
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 0.78rem;
+}
+
+.activityForm :global(.mantine-Textarea-input) {
+  min-height: auto;
+}
+
+.activityForm :global(.mantine-Input-error),
+.activityForm :global(.mantine-Textarea-error) {
+  font-size: 0.67rem;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.timeFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.formActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.formError {
+  margin: 0;
+  color: #b23a32;
+  font-size: 0.72rem;
+}
+
+.activityList {
+  position: relative;
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0 0 0 1.15rem;
+  list-style: none;
+}
+
+.activityList::before {
+  position: absolute;
+  top: 0.8rem;
+  bottom: 0.8rem;
+  left: 0.34rem;
+  width: 1px;
+  content: '';
+  background: var(--line-strong);
+}
+
+.activityItem {
+  position: relative;
+  min-width: 0;
+}
+
+.timelineMarker {
+  position: absolute;
+  z-index: 1;
+  top: 1.25rem;
+  left: -1.05rem;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--paper);
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.activityCard {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(0.9rem, 2vw, 1.3rem);
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgba(37, 42, 35, 0.035);
+  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.activityCard:hover {
+  transform: translateY(-2px);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-soft);
+}
+
+.activityMain {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.activityTitleRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.activityCategory {
+  margin: 0 0 0.3rem;
+  color: var(--accent);
+  font-size: 0.57rem;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.activityTitleRow h4 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-editorial);
+  font-size: clamp(1.2rem, 2.4vw, 1.65rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+.activityTime {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--accent);
+  font-size: 0.7rem;
+  font-weight: 650;
+}
+
+.activityLocation {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.35rem;
+  margin: 0.6rem 0 0;
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.activityLocation svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+}
+
+.activityNotes {
+  max-width: 48rem;
+  margin: 0.7rem 0 0;
+  color: var(--muted);
+  font-size: 0.74rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.activityActions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.iconButton {
+  width: 34px;
+  height: 34px;
+}
+
+.iconButton:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.deleteIconButton:hover:not(:disabled) {
+  border-color: color-mix(in srgb, #a33b32 35%, transparent);
+  color: #a33b32;
+  background: color-mix(in srgb, #a33b32 8%, transparent);
+}
+
+.emptyDay {
+  display: grid;
+  min-height: 290px;
+  justify-items: center;
+  align-content: center;
+  padding: 2rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: 0.9rem;
+  text-align: center;
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+}
+
+.emptyDayIcon,
+.heroIcon {
+  display: grid;
+  width: 3.2rem;
+  height: 3.2rem;
+  place-items: center;
+  margin-bottom: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--accent);
+  background: var(--paper);
+}
+
+.emptyDay h4 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-editorial);
+  font-size: 1.7rem;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+
+.emptyDay p {
+  max-width: 27rem;
+  margin: 0.65rem 0 1.2rem;
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.65;
+}
+
+.dayControls {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1.2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.dayStep {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid transparent;
+  border-radius: 2rem;
+  color: var(--forest);
+  background: transparent;
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.dayStep:hover:not(:disabled) {
+  border-color: var(--line);
+  background: var(--surface);
+}
+
+.dayStep:disabled {
+  color: var(--quiet);
+  cursor: not-allowed;
+}
+
+.feedback {
+  min-height: 1.2rem;
+  margin: -1rem 0 0;
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.notFound {
+  display: grid;
+  min-height: min(55vh, 520px);
+  justify-items: center;
+  align-content: center;
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  text-align: center;
+  background: var(--surface);
+}
+
+.notFound .heroIcon {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
+.notFound h1 {
+  max-width: 16ch;
+  font-size: clamp(2rem, 5vw, 3.3rem);
+}
+
+.notFound > p:not(.eyebrow) {
+  max-width: 29rem;
+  margin: 0.8rem 0 1.1rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.65;
+}
+
+.primaryLink {
+  min-height: 42px;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 2rem;
+  color: var(--paper);
+  background: var(--accent);
+  font-size: 0.72rem;
+}
+
+.primaryLink:hover {
+  border-color: var(--accent-deep);
+  background: var(--accent-deep);
+}
+
+.secondaryLink {
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 2rem;
+  font-size: 0.72rem;
+}
+
+.secondaryLink:hover {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+.notFoundLinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.deleteDialog {
+  width: min(100% - 2rem, 440px);
+  padding: clamp(1.4rem, 4vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.deleteDialog::backdrop {
+  background: rgba(12, 19, 15, 0.62);
+  backdrop-filter: blur(3px);
+}
+
+.deleteDialog h2 {
+  margin: 0;
+  font-family: var(--font-editorial);
+  font-size: 1.8rem;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+
+.deleteDialog > p:not(.eyebrow) {
+  margin: 0.8rem 0 1.4rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.65;
+}
+
+.dialogActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.65rem;
+}
+
+.dialogActions :global(.mantine-Button-root) {
+  border-radius: 2rem;
+  font-size: 0.73rem;
+}
+
+@keyframes form-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .tripHero {
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 0.75fr);
+  }
+
+  .dayLayout {
+    grid-template-columns: minmax(155px, 0.3fr) minmax(0, 1fr);
+  }
+
+  .activityCard {
+    align-items: flex-start;
+  }
+
+  .activityActions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: 78px;
+  }
+}
+
+@media (max-width: 700px) {
+  .tripHero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.2rem;
+  }
+
+  .heroCopy {
+    padding: 0;
+  }
+
+  .heroImage,
+  .imageFallback {
+    min-height: 210px;
+  }
+
+  .dayLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dayNavigation {
+    position: static;
+    display: flex;
+    max-height: none;
+    gap: 0.5rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.25rem 0 0.65rem;
+    scroll-snap-type: x mandatory;
+  }
+
+  .dayButton {
+    flex: 0 0 145px;
+    scroll-snap-align: start;
+  }
+
+  .dayContent {
+    min-width: 0;
+  }
+
+  .workspaceHeading {
+    align-items: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .breadcrumbs {
+    gap: 0.35rem;
+    font-size: 0.66rem;
+  }
+
+  .tripHero {
+    padding: 1.15rem;
+  }
+
+  .heroCopy h1 {
+    font-size: clamp(2.25rem, 13vw, 3.4rem);
+  }
+
+  .tripDetails {
+    gap: 0.65rem 0.85rem;
+  }
+
+  .tripDetails span {
+    font-size: 0.66rem;
+  }
+
+  .workspaceHeading {
+    align-items: flex-start;
+  }
+
+  .workspaceHeading :global(.mantine-Button-root) {
+    flex: 0 0 auto;
+    padding-inline: 0.7rem;
+    font-size: 0.65rem;
+  }
+
+  .dayHeading {
+    align-items: flex-start;
+  }
+
+  .formGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .activityCard {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.8rem;
+  }
+
+  .activityTitleRow {
+    display: grid;
+  }
+
+  .activityTime {
+    width: fit-content;
+  }
+
+  .activityActions {
+    max-width: none;
+    justify-content: flex-start;
+  }
+
+  .iconButton {
+    width: 38px;
+    height: 38px;
+  }
+
+  .emptyDay {
+    padding: 1.4rem;
+  }
+
+  .dialogActions {
+    flex-direction: column-reverse;
+  }
+
+  .dialogActions :global(.mantine-Button-root) {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .breadcrumbs a,
+  .dayButton,
+  .closeFormButton,
+  .iconButton,
+  .activityCard,
+  .dayStep,
+  .primaryLink,
+  .secondaryLink {
+    transition: none;
+  }
+
+  .activityFormPanel {
+    animation: none;
+  }
+
+  .activityCard:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,27 @@
+.page {
+  display: grid;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  min-width: 0;
+  padding-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: fit-content;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition: color 180ms ease;
+}
+
+.backLink:hover {
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backLink {
+    transition: none;
+  }
+}

@@ -1,0 +1,243 @@
+.card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: 0 12px 34px rgba(37, 42, 35, 0.055);
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-soft);
+}
+
+.cover {
+  position: relative;
+  aspect-ratio: 2.15 / 1;
+  overflow: hidden;
+  background: var(--sand);
+}
+
+.image {
+  object-fit: cover;
+  transition: transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.card:hover .image {
+  transform: scale(1.035);
+}
+
+.imageFallback {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  color: var(--accent);
+  background:
+    radial-gradient(ellipse at 70% 20%, color-mix(in srgb, var(--accent) 15%, transparent), transparent 48%),
+    var(--sand);
+}
+
+.status {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 28px;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: 2rem;
+  color: white;
+  background: rgba(20, 30, 24, 0.66);
+  font-size: 0.64rem;
+  font-weight: 650;
+  letter-spacing: 0.035em;
+  backdrop-filter: blur(8px);
+}
+
+.status > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d3b878;
+}
+
+.in-progress > span {
+  background: #93c697;
+}
+
+.past > span,
+.dates-to-confirm > span {
+  background: #c8c8bd;
+}
+
+.coverLabel {
+  position: absolute;
+  right: 0.9rem;
+  bottom: 0.8rem;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.36);
+}
+
+.content {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1rem, 2vw, 1.35rem);
+}
+
+.titleGroup {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.destination {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.7rem;
+  font-weight: 650;
+}
+
+.titleGroup h3 {
+  margin: 0;
+  font-family: var(--font-editorial);
+  font-size: clamp(1.4rem, 2.1vw, 1.85rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 1rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.details span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  color: var(--muted);
+  font-size: 0.68rem;
+}
+
+.details svg {
+  flex: 0 0 auto;
+  color: var(--accent);
+}
+
+.notes {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.65;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.itineraryLink {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 40px;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--forest);
+  border-radius: 2rem;
+  color: var(--paper);
+  background: var(--accent);
+  font-size: 0.69rem;
+  font-weight: 650;
+  transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.itineraryLink:hover {
+  border-color: var(--accent-deep);
+  color: var(--paper);
+  background: var(--accent-deep);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding-top: 0.1rem;
+}
+
+.editButton,
+.deleteButton,
+.itineraryLink {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 2rem;
+  color: var(--accent);
+  background: transparent;
+  font: inherit;
+  font-size: 0.69rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: color 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+
+.editButton:hover {
+  border-color: var(--accent);
+  color: var(--paper);
+  background: var(--accent);
+}
+
+.deleteButton {
+  margin-left: auto;
+  border-color: transparent;
+  color: var(--muted);
+}
+
+.deleteButton:hover {
+  border-color: color-mix(in srgb, #a33b32 35%, transparent);
+  color: #a33b32;
+  background: color-mix(in srgb, #a33b32 8%, transparent);
+}
+
+@media (max-width: 520px) {
+  .cover {
+    aspect-ratio: 1.9 / 1;
+  }
+
+  .details {
+    gap: 0.65rem 0.85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .image,
+  .editButton,
+  .deleteButton {
+    transition: none;
+  }
+
+  .card:hover,
+  .card:hover .image {
+    transform: none;
+  }
+}

@@ -1,0 +1,20 @@
+.grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 1.25rem;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.total {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+@media (max-width: 880px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

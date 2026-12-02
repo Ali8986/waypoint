@@ -1,0 +1,8 @@
+.card {
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.form {
+  display: grid;
+  gap: 1rem;
+}

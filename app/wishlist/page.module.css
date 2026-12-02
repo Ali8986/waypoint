@@ -1,0 +1,9 @@
+.heading {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.empty {
+  background: rgba(255, 255, 255, 0.72);
+  padding: 2rem;
+}

@@ -1,0 +1,125 @@
+.search {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: min(100%, 620px);
+  min-height: 82px;
+  margin-top: 0.75rem;
+  padding: 0.75rem 0.8rem 0.75rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+  box-shadow: 0 12px 32px rgba(38, 44, 35, 0.06);
+  transition: border-color 180ms ease, box-shadow 180ms ease, background 250ms ease;
+}
+
+.search:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 14px 36px rgba(39, 78, 64, 0.12);
+}
+
+.pin {
+  flex: 0 0 auto;
+  color: var(--accent);
+}
+
+.searchField {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 0.25rem;
+}
+
+.searchField span {
+  color: var(--quiet);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.searchField input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  color: var(--ink);
+  background: transparent;
+  font: inherit;
+  font-size: 0.92rem;
+}
+
+.searchField input::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+.submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 52px;
+  padding: 0 1.15rem;
+  border: 0;
+  border-radius: 3px;
+  color: #fbf8f1;
+  background: var(--accent);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 650;
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.submit:hover {
+  transform: translateY(-1px);
+  background: var(--accent-deep);
+}
+
+.submit svg {
+  transition: transform 180ms ease;
+}
+
+.submit:hover svg {
+  transform: translateX(3px);
+}
+
+.mobileSearchIcon {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .search {
+    gap: 0.7rem;
+    min-height: 72px;
+    padding: 0.55rem 0.55rem 0.55rem 0.8rem;
+  }
+
+  .searchField input {
+    font-size: 0.8rem;
+  }
+
+  .submit {
+    width: 48px;
+    min-height: 48px;
+    padding: 0;
+  }
+
+  .submit span,
+  .submit > svg:not(.mobileSearchIcon) {
+    display: none;
+  }
+
+  .mobileSearchIcon {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search,
+  .submit,
+  .submit svg {
+    transition: none;
+  }
+}

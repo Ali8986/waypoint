@@ -1,0 +1,242 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  transition: background-color 250ms ease, border-color 250ms ease, color 250ms ease;
+}
+
+.headerInner {
+  display: grid;
+  grid-template-columns: minmax(190px, 1fr) auto minmax(190px, 1fr);
+  align-items: center;
+  gap: 1.25rem;
+  width: min(100% - 5.5rem, 1440px);
+  min-height: 82px;
+  margin: 0 auto;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.65rem;
+  width: fit-content;
+  color: var(--ink);
+}
+
+.brandMark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--accent);
+}
+
+.brandText {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.brandText strong {
+  font-family: var(--font-editorial);
+  font-size: 1.47rem;
+  font-weight: 500;
+  letter-spacing: -0.07em;
+  line-height: 1;
+}
+
+.brandText > span {
+  color: var(--quiet);
+  font-size: 0.48rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.desktopNav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.7rem, 1.55vw, 1.5rem);
+  height: 100%;
+}
+
+.navLink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 82px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color 180ms ease;
+}
+
+.navLink:hover,
+.navLink.active {
+  color: var(--accent);
+}
+
+.activeRule {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: var(--accent);
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 0.9rem;
+}
+
+.themeToggle,
+.menuToggle {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
+  transition: color 180ms ease, background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.themeToggle:hover,
+.menuToggle:hover {
+  transform: rotate(-6deg);
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--surface);
+}
+
+.themeIcon {
+  display: grid;
+  place-items: center;
+}
+
+.planLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 42px;
+  padding: 0 1rem;
+  color: #fbf8f1;
+  background: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 650;
+  white-space: nowrap;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.planLink:hover {
+  transform: translateY(-1px);
+  background: var(--accent-deep);
+}
+
+.menuToggle,
+.mobileNav {
+  display: none;
+}
+
+@media (max-width: 1080px) {
+  .headerInner {
+    grid-template-columns: minmax(180px, 1fr) auto;
+    min-height: 74px;
+  }
+
+  .desktopNav,
+  .planLink {
+    display: none;
+  }
+
+  .menuToggle {
+    display: grid;
+  }
+
+  .mobileNav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    overflow: hidden;
+    width: min(100% - 3rem, 720px);
+    margin: 0 auto;
+    border-top: 1px solid var(--line);
+  }
+
+  .mobileNav .navLink {
+    min-height: 52px;
+    padding: 0 0.75rem;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.82rem;
+  }
+
+  .mobileNav .navLink:nth-child(odd) {
+    margin-right: 0.6rem;
+  }
+
+  .mobileNav .navLink:nth-child(even) {
+    margin-left: 0.6rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .headerInner {
+    width: calc(100% - 2rem);
+    min-height: 68px;
+    gap: 0.5rem;
+  }
+
+  .brandMark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .brandMark svg {
+    width: 20px;
+  }
+
+  .brandText strong {
+    font-size: 1.35rem;
+  }
+
+  .brandText > span {
+    font-size: 0.43rem;
+  }
+
+  .headerActions {
+    gap: 0.55rem;
+  }
+
+  .themeToggle,
+  .menuToggle {
+    width: 40px;
+    height: 40px;
+  }
+
+  .mobileNav {
+    width: calc(100% - 2rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .themeToggle,
+  .menuToggle,
+  .planLink,
+  .navLink {
+    transition: none;
+  }
+}
